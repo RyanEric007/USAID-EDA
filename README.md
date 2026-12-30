@@ -2,6 +2,12 @@
 
 A local Streamlit dashboard for browsing published USAID activity records and searching source quotations.
 
+## Trace a result to its source
+
+Start with a bar segment in **Test and grade analysis**. Select an activity to read its supporting quotations, then search for a phrase in **Quotation search** to see where else it appears. Use **Activity catalogue** to narrow the results by place or grade.
+
+[Launch code](run.py) · [Streamlit app](app.py) · [Analysis view](analysis_view.py) · [Data credit](#data-credit)
+
 ## Run
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Git, then clone this dashboard repository. From its folder, run:
@@ -21,7 +27,7 @@ For an existing local copy of both upstream repositories, set `USAID_ROOT` to th
 - **Test and grade analysis** compares paid for, done, proposed and discussed activities across the six published tests. Toggle plain fits, click a bar segment, then select an activity to read its supporting quotations. The exact counts and the done-minus-proposed comparison are available as CSV.
 - **Activity catalogue** filters by place, grade, test and quotation, shows counts, and links to source passages.
 - **Quotation search** finds literal text in the companion database and groups matching passages by grade.
-- Both views export results to CSV.
+- The catalogue and quotation search both export results to CSV.
 
 ## Data credit
 

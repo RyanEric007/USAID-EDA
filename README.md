@@ -2,15 +2,11 @@
 
 A local Streamlit dashboard for browsing published USAID activity records and searching source quotations.
 
-## Trace a result to its source
-
-Start with a bar segment in **Test and grade analysis**. Select an activity to read its supporting quotations, then search for a phrase in **Quotation search** to see where else it appears. Use **Activity catalogue** to narrow the results by place or grade.
-
 [Launch code](run.py) · [Streamlit app](app.py) · [Analysis view](analysis_view.py) · [Data credit](#data-credit)
 
-## Run
+## Run the dashboard
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Git, then clone this dashboard repository. From its folder, run:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Git, then clone this dashboard repository. Run the following command from its folder.
 
 ```sh
 uv run --locked python run.py
@@ -18,9 +14,15 @@ uv run --locked python run.py
 
 Open the local URL printed by Streamlit. Press Control-C to stop the app.
 
+### Data updates and local copies
+
 On each launch, the dashboard checks both upstream repositories for updates. It downloads two activity tables, the quotation database and the files needed to verify their checksums. The first download requires internet access. Later launches reuse a verified snapshot if GitHub is unreachable or if the latest analysis and data revisions do not match. A newly published pair is used automatically once the revisions match. Snapshots are cached under `.usaid-cache/`, and the checkout can be shared without the cached data or the virtual environment.
 
 For an existing local copy of both upstream repositories, set `USAID_ROOT` to their parent folder before launching. This bypasses the updater. Set `USAID_CACHE` to put the update cache in another directory.
+
+## Trace a result to its source
+
+Start with a bar segment in **Test and grade analysis**. Select an activity to read its supporting quotations, then search for a phrase in **Quotation search** to see where else it appears. Use **Activity catalogue** to narrow the results by place or grade.
 
 ## Explore
 
